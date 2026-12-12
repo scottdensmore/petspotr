@@ -10,7 +10,7 @@ require (
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.317.0
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.85.1
 )
 
 require (
