@@ -92,7 +92,12 @@ test.describe('Cardiopulmonary Resuscitation (RECOVER Guidelines), Open/Closed-C
     await page.waitForLoadState('networkidle');
 
     const dukeCard = page.locator('#cpr-operations-list .cpr-op-card[data-op-id="CPR-OP-101"]');
-    await dukeCard.locator('.cpr-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/recover-cpr/operations/CPR-OP-101') && res.ok()
+      ),
+      dukeCard.locator('.cpr-select-op-btn').click(),
+    ]);
 
     await expect(page.locator('#workspace-pet-title')).toContainText('Duke');
     await expect(page.locator('#cpr-alert-banner')).toContainText('10 breaths/min');
@@ -126,7 +131,12 @@ test.describe('Cardiopulmonary Resuscitation (RECOVER Guidelines), Open/Closed-C
     await page.waitForLoadState('networkidle');
 
     const dukeCard = page.locator('#cpr-operations-list .cpr-op-card[data-op-id="CPR-OP-101"]');
-    await dukeCard.locator('.cpr-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/recover-cpr/operations/CPR-OP-101') && res.ok()
+      ),
+      dukeCard.locator('.cpr-select-op-btn').click(),
+    ]);
 
     await page.locator('#check-cycle-number').fill('2');
     await page.locator('#check-etco2-mmhg').fill('22.5');
@@ -150,7 +160,12 @@ test.describe('Cardiopulmonary Resuscitation (RECOVER Guidelines), Open/Closed-C
     await page.waitForLoadState('networkidle');
 
     const dukeCard = page.locator('#cpr-operations-list .cpr-op-card[data-op-id="CPR-OP-101"]');
-    await dukeCard.locator('.cpr-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/recover-cpr/operations/CPR-OP-101') && res.ok()
+      ),
+      dukeCard.locator('.cpr-select-op-btn').click(),
+    ]);
 
     await page.locator('#clearance-rosc-minutes').fill('30');
     await page.locator('#clearance-final-etco2').fill('39.0');

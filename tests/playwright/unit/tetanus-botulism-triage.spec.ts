@@ -99,7 +99,12 @@ test.describe('Acute Tetanus (Clostridium tetani) & Botulism (Clostridium botuli
     await page.waitForLoadState('networkidle');
 
     const rexCard = page.locator('#clb-operations-grid .clb-op-card[data-op-id="CLB-OP-101"]');
-    await rexCard.click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/tetanus-botulism/operations/CLB-OP-101') && res.ok()
+      ),
+      rexCard.click(),
+    ]);
 
     await expect(page.locator('#active-op-title')).toContainText('CLB-OP-101');
     await page.locator('#stage-tat-units-input').fill('600');
@@ -119,7 +124,12 @@ test.describe('Acute Tetanus (Clostridium tetani) & Botulism (Clostridium botuli
     await page.waitForLoadState('networkidle');
 
     const rexCard = page.locator('#clb-operations-grid .clb-op-card[data-op-id="CLB-OP-101"]');
-    await rexCard.click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/tetanus-botulism/operations/CLB-OP-101') && res.ok()
+      ),
+      rexCard.click(),
+    ]);
 
     await page.locator('#check-burkitt-class-input').fill('1');
     await page.locator('#check-spasm-freq-input').fill('0');
@@ -154,7 +164,12 @@ test.describe('Acute Tetanus (Clostridium tetani) & Botulism (Clostridium botuli
     await page.waitForLoadState('networkidle');
 
     const rexCard = page.locator('#clb-operations-grid .clb-op-card[data-op-id="CLB-OP-101"]');
-    await rexCard.click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/tetanus-botulism/operations/CLB-OP-101') && res.ok()
+      ),
+      rexCard.click(),
+    ]);
 
     await page.locator('#clear-spasm-freq-input').fill('0');
     await page.locator('#clear-paco2-input').fill('38.0');
