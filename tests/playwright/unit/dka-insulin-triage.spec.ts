@@ -92,7 +92,12 @@ test.describe('Diabetic Ketoacidosis (DKA), Regular Insulin CRI, Hypokalemia/Hyp
     await page.waitForLoadState('networkidle');
 
     const winstonCard = page.locator('#dka-operations-list .dka-op-card[data-op-id="DKA-OP-101"]');
-    await winstonCard.locator('.dka-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/dka-insulin/operations/DKA-OP-101') && res.ok()
+      ),
+      winstonCard.locator('.dka-select-op-btn').click(),
+    ]);
 
     await expect(page.locator('#workspace-pet-title')).toContainText('Winston');
     await expect(page.locator('#dka-alert-banner')).toContainText('3.3 mEq/L');
@@ -122,7 +127,12 @@ test.describe('Diabetic Ketoacidosis (DKA), Regular Insulin CRI, Hypokalemia/Hyp
     await page.waitForLoadState('networkidle');
 
     const winstonCard = page.locator('#dka-operations-list .dka-op-card[data-op-id="DKA-OP-101"]');
-    await winstonCard.locator('.dka-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/dka-insulin/operations/DKA-OP-101') && res.ok()
+      ),
+      winstonCard.locator('.dka-select-op-btn').click(),
+    ]);
 
     await page.locator('#check-blood-glucose').fill('185');
     await page.locator('#check-bhb').fill('1.6');
@@ -147,7 +157,12 @@ test.describe('Diabetic Ketoacidosis (DKA), Regular Insulin CRI, Hypokalemia/Hyp
     await page.waitForLoadState('networkidle');
 
     const winstonCard = page.locator('#dka-operations-list .dka-op-card[data-op-id="DKA-OP-101"]');
-    await winstonCard.locator('.dka-select-op-btn').click();
+    await Promise.all([
+      page.waitForResponse(
+        (res) => res.url().endsWith('/api/dka-insulin/operations/DKA-OP-101') && res.ok()
+      ),
+      winstonCard.locator('.dka-select-op-btn').click(),
+    ]);
 
     await page.locator('#clearance-final-bhb').fill('0.4');
     await page.locator('#clearance-final-ph').fill('7.39');
