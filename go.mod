@@ -4,8 +4,8 @@ go 1.26.0
 
 require (
 	cloud.google.com/go/firestore v1.30.0
-	cloud.google.com/go/pubsub/v2 v2.9.0
-	cloud.google.com/go/storage v1.71.1
+	cloud.google.com/go/pubsub/v2 v2.10.0
+	cloud.google.com/go/storage v1.72.0
 	firebase.google.com/go/v4 v4.23.0
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	golang.org/x/oauth2 v0.38.0
